@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>GPX Overlay</title>
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E"
+		/>
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<button id="themeBtn" title="Toggle dark mode">Light mode</button>
+
+		<div id="entry">
+			<div id="drop">
+				<h1>GPX Overlay</h1>
+				<p>Select your GPX files to see them overlaid on a map. Files stay in your browser and are not uploaded or saved.</p>
+				<button class="primary" id="pick">Choose GPX files</button>
+				<p class="hint">or drag and drop them here</p>
+				<div id="error" hidden></div>
+				<p class="hint"><a href="privacy.html">Privacy policy</a></p>
+			</div>
+		</div>
+
+		<div id="app" hidden>
+			<div id="side">
+				<div id="head">
+					<div class="row">
+						<strong id="count">Routes</strong>
+						<button id="change">Change files</button>
+						<button id="collapse" title="Hide sidebar" aria-label="Hide sidebar">&laquo;</button>
+					</div>
+					<div id="totals"></div>
+					<div class="row">
+						<select id="sortKey" title="Sort by">
+							<option value="time">Date</option>
+							<option value="seconds">Duration</option>
+							<option value="meters">Distance</option>
+						</select>
+						<button id="sortDir" title="Toggle direction">&uarr;</button>
+					</div>
+					<div class="row">
+						<label for="speed" title="Routes reaching this speed are marked as runs">Running if speed &ge;</label>
+						<input id="speed" type="number" min="0" step="0.1" />
+						<select id="speedUnit" title="Speed unit"></select>
+					</div>
+					<div class="row" id="themeRow"></div>
+				</div>
+				<div id="list"></div>
+				<div id="side-foot"><a href="privacy.html">Privacy policy</a></div>
+			</div>
+			<div id="map"></div>
+			<button id="expand" title="Show sidebar" hidden>&#9776; Routes</button>
+		</div>
+
+		<input type="file" id="files" accept=".gpx" multiple hidden />
+
+		<div id="kofi">
+			<script type="text/javascript" src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+			<script type="text/javascript">
+				kofiwidget2.init("Support me on Ko-fi", "#72a4f2", "W4G02DHCLA");
+				kofiwidget2.draw();
+			</script>
+		</div>
+
+		<script type="module" src="js/main.js"></script>
+	</body>
+</html>
